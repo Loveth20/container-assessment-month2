@@ -1,0 +1,31 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    container_name: mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: examplepassword
+      MONGO_INITDB_DATABASE: muchtodo
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+
+  muchtodo:
+    image: container-assessment-muchtodo:latest
+    container_name: muchtodo
+    restart: always
+    depends_on:
+      - mongodb
+    environment:
+      MONGO_URI: mongodb://root:examplepassword@mongodb:27017/muchtodo?authSource=admin
+      DB_NAME: muchtodo
+      JWT_SECRET_KEY: supersecretkey
+      JWT_EXPIRATION_HOURS: "72"
+      ENABLE_CACHE: "false"
+    ports:
+      - "8080:8080"
+
+volumes:
+  mongo_data:

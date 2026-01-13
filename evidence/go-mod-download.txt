@@ -1,0 +1,35 @@
+Unable to find image 'golang:1.20' locally
+1.20: Pulling from library/golang
+6a299ae9cfd9: Pulling fs layer
+e08e8703b2fb: Pulling fs layer
+68e92d11b04e: Pulling fs layer
+4105062d1ee6: Pulling fs layer
+870a28135dd0: Pulling fs layer
+ffe80ff75448: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+870a28135dd0: Waiting
+ffe80ff75448: Waiting
+4f4fb700ef54: Waiting
+4105062d1ee6: Waiting
+e08e8703b2fb: Verifying Checksum
+e08e8703b2fb: Download complete
+6a299ae9cfd9: Download complete
+6a299ae9cfd9: Pull complete
+e08e8703b2fb: Pull complete
+68e92d11b04e: Verifying Checksum
+68e92d11b04e: Download complete
+ffe80ff75448: Verifying Checksum
+ffe80ff75448: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+68e92d11b04e: Pull complete
+4105062d1ee6: Download complete
+4105062d1ee6: Pull complete
+870a28135dd0: Download complete
+870a28135dd0: Pull complete
+ffe80ff75448: Pull complete
+4f4fb700ef54: Pull complete
+Digest: sha256:8f9af7094d0cb27cc783c697ac5ba25efdc4da35f8526db21f7aebb0b0b4f18a
+Status: Downloaded newer image for golang:1.20
+go: errors parsing go.mod:
+/src/go.mod:3: invalid go version '1.25.1': must match format 1.23

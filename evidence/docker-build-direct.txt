@@ -1,0 +1,14 @@
+failed to fetch metadata: fork/exec /usr/local/lib/docker/cli-plugins/docker-buildx: no such file or directory
+
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  90.78MB
+Step 1/16 : FROM golang:1.25 AS builder
+ ---> 8ab22d9a5cfc
+Step 2/16 : WORKDIR /src
+ ---> Using cache
+ ---> 068ceae3f618
+Step 3/16 : COPY much-to-do/Server/MuchToDo/go.mod ./Server/MuchToDo/
+COPY failed: file not found in build context or excluded by .dockerignore: stat much-to-do/Server/MuchToDo/go.mod: file does not exist

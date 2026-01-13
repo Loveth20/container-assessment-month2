@@ -1,0 +1,148 @@
+time="2025-12-10T01:12:39-08:00" level=warning msg="/home/jasonmwome/container-assessment/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+time="2025-12-10T01:12:39-08:00" level=warning msg="Docker Compose requires buildx plugin to be installed"
+ Image container-assessment-muchtodo Building 
+ Image container-assessment-muchtodo Building 
+Sending build context to Docker daemon  524.3kBSending build context to Docker daemon  1.049MBSending build context to Docker daemon  1.573MBSending build context to Docker daemon  2.097MBSending build context to Docker daemon  2.622MBSending build context to Docker daemon  3.146MBSending build context to Docker daemon  3.671MBSending build context to Docker daemon  4.195MBSending build context to Docker daemon  4.719MBSending build context to Docker daemon  5.244MBSending build context to Docker daemon  5.768MBSending build context to Docker daemon  6.293MBSending build context to Docker daemon  6.817MBSending build context to Docker daemon  7.341MBSending build context to Docker daemon  7.866MBSending build context to Docker daemon   8.39MBSending build context to Docker daemon  8.915MBSending build context to Docker daemon  9.439MBSending build context to Docker daemon  9.963MBSending build context to Docker daemon  10.49MBSending build context to Docker daemon  11.01MBSending build context to Docker daemon  11.54MBSending build context to Docker daemon  12.06MBSending build context to Docker daemon  12.59MBSending build context to Docker daemon  13.11MBSending build context to Docker daemon  13.63MBSending build context to Docker daemon  14.08MB
+Step 1/22 : FROM golang:1.25 AS builder
+ ---> 8ab22d9a5cfc
+Step 2/22 : WORKDIR /src
+ ---> Running in 3010edab9e9b
+ ---> Removed intermediate container 3010edab9e9b
+ ---> 79a8cbcc8f7e
+Step 3/22 : COPY much-to-do/Server/MuchToDo/go.mod ./go.mod
+ ---> b2c5b8f8c738
+Step 4/22 : COPY much-to-do/Server/MuchToDo/go.sum ./go.sum
+ ---> a93906b49b62
+Step 5/22 : RUN go mod download
+ ---> Running in eccdd8ce0b9c
+ ---> Removed intermediate container eccdd8ce0b9c
+ ---> 6e8e13694962
+Step 6/22 : COPY much-to-do/Server/MuchToDo/. .
+ ---> 77dbfeaf706e
+Step 7/22 : RUN mkdir -p /out &&     cd cmd/api &&     CGO_ENABLED=0 GOOS=linux GOARCH=amd64       go build -mod=vendor -ldflags "-s -w" -o /out/muchtodo
+ ---> Running in f1e0f11c1b24
+ ---> Removed intermediate container f1e0f11c1b24
+ ---> 526d03b79a81
+Step 8/22 : FROM debian:bookworm-slim
+ ---> eaf97a0af12a
+Step 9/22 : RUN apt-get update &&     apt-get install -y --no-install-recommends ca-certificates netcat-openbsd &&     rm -rf /var/lib/apt/lists/*
+ ---> Running in ecf8abb1518e
+Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [48.0 kB]
+Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8791 kB]
+Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [290 kB]
+Fetched 9342 kB in 17s (554 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libbsd0 libssl3 openssl
+The following NEW packages will be installed:
+  ca-certificates libbsd0 libssl3 netcat-openbsd openssl
+0 upgraded, 5 newly installed, 0 to remove and 0 not upgraded.
+Need to get 3777 kB of archives.
+After this operation, 9238 kB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.17-1~deb12u3 [2028 kB]
+Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.17-1~deb12u3 [1434 kB]
+Get:3 http://deb.debian.org/debian bookworm/main amd64 ca-certificates all 20230311+deb12u1 [155 kB]
+Get:4 http://deb.debian.org/debian bookworm/main amd64 libbsd0 amd64 0.11.7-2 [117 kB]
+Get:5 http://deb.debian.org/debian bookworm/main amd64 netcat-openbsd amd64 1.219-1 [41.5 kB]
+[91mdebconf: delaying package configuration, since apt-utils is not installed
+[0mFetched 3777 kB in 19s (203 kB/s)
+Selecting previously unselected package libssl3:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6095 files and directories currently installed.)
+Preparing to unpack .../libssl3_3.0.17-1~deb12u3_amd64.deb ...
+Unpacking libssl3:amd64 (3.0.17-1~deb12u3) ...
+Selecting previously unselected package openssl.
+Preparing to unpack .../openssl_3.0.17-1~deb12u3_amd64.deb ...
+Unpacking openssl (3.0.17-1~deb12u3) ...
+Selecting previously unselected package ca-certificates.
+Preparing to unpack .../ca-certificates_20230311+deb12u1_all.deb ...
+Unpacking ca-certificates (20230311+deb12u1) ...
+Selecting previously unselected package libbsd0:amd64.
+Preparing to unpack .../libbsd0_0.11.7-2_amd64.deb ...
+Unpacking libbsd0:amd64 (0.11.7-2) ...
+Selecting previously unselected package netcat-openbsd.
+Preparing to unpack .../netcat-openbsd_1.219-1_amd64.deb ...
+Unpacking netcat-openbsd (1.219-1) ...
+Setting up libssl3:amd64 (3.0.17-1~deb12u3) ...
+Setting up openssl (3.0.17-1~deb12u3) ...
+Setting up libbsd0:amd64 (0.11.7-2) ...
+Setting up netcat-openbsd (1.219-1) ...
+update-alternatives: using /bin/nc.openbsd to provide /bin/nc (nc) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/nc.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+update-alternatives: warning: skip creation of /usr/share/man/man1/netcat.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+Setting up ca-certificates (20230311+deb12u1) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+debconf: falling back to frontend: Teletype
+Updating certificates in /etc/ssl/certs...
+142 added, 0 removed; done.
+Processing triggers for libc-bin (2.36-9+deb12u13) ...
+Processing triggers for ca-certificates (20230311+deb12u1) ...
+Updating certificates in /etc/ssl/certs...
+0 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+ ---> Removed intermediate container ecf8abb1518e
+ ---> 901a7c978e99
+Step 10/22 : RUN groupadd -r app && useradd -r -g app -d /home/app -m -s /bin/sh app
+ ---> Running in 0a5fea80fe0e
+ ---> Removed intermediate container 0a5fea80fe0e
+ ---> fbc7c8b4edcc
+Step 11/22 : WORKDIR /home/app
+ ---> Running in d327116c9b3e
+ ---> Removed intermediate container d327116c9b3e
+ ---> 8438270f0bf8
+Step 12/22 : ENV HOME=/home/app
+ ---> Running in 30694ca669b2
+ ---> Removed intermediate container 30694ca669b2
+ ---> 21845c7cd1a0
+Step 13/22 : COPY --from=builder /out/muchtodo /home/app/muchtodo
+ ---> 124d3fc118f0
+Step 14/22 : RUN chown -R app:app /home/app && chmod +x /home/app/muchtodo
+ ---> Running in e677e4fc3268
+ ---> Removed intermediate container e677e4fc3268
+ ---> 764a791d9ff5
+Step 15/22 : USER app
+ ---> Running in 859b6a25073f
+ ---> Removed intermediate container 859b6a25073f
+ ---> 7ab7c0bf1ece
+Step 16/22 : ENV MONGO_URI="mongodb://root:examplepassword@mongo:27017/muchtodo?authSource=admin"
+ ---> Running in dceda77c4c16
+ ---> Removed intermediate container dceda77c4c16
+ ---> 541a64472a43
+Step 17/22 : ENV MONGO_HOST="mongo"
+ ---> Running in 8565d9cce5ac
+ ---> Removed intermediate container 8565d9cce5ac
+ ---> 33c91c2ec0f4
+Step 18/22 : ENV MONGO_PORT="27017"
+ ---> Running in 45b40322c5f0
+ ---> Removed intermediate container 45b40322c5f0
+ ---> ece0575f7961
+Step 19/22 : EXPOSE 8080
+ ---> Running in 54bdf9f4e8d7
+ ---> Removed intermediate container 54bdf9f4e8d7
+ ---> a4966327ab9c
+Step 20/22 : ENTRYPOINT ["/home/app/wait-for-mongo.sh"]
+ ---> Running in 6bf9e415cfc2
+ ---> Removed intermediate container 6bf9e415cfc2
+ ---> 02632a80d2d8
+Step 21/22 : CMD ["/home/app/muchtodo"]
+ ---> Running in 9a8ef290d3f5
+ ---> Removed intermediate container 9a8ef290d3f5
+ ---> 75493100a3e3
+Step 22/22 : LABEL com.docker.compose.image.builder=classic
+ ---> Running in af7932c714d1
+ ---> Removed intermediate container af7932c714d1
+ ---> 8f3ef68c7682
+Successfully built 8f3ef68c7682
+Successfully tagged container-assessment-muchtodo:latest
+ Image container-assessment-muchtodo Built 
+ Image container-assessment-muchtodo Built 

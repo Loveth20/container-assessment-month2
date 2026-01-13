@@ -1,0 +1,12 @@
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.18/main/x86_64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.18/community/x86_64/APKINDEX.tar.gz
+v3.18.12-143-gef09cc17ad9 [https://dl-cdn.alpinelinux.org/alpine/v3.18/main]
+v3.18.12-132-ge2ea6f61358 [https://dl-cdn.alpinelinux.org/alpine/v3.18/community]
+OK: 20070 distinct packages available
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.18/main/x86_64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.18/community/x86_64/APKINDEX.tar.gz
+(1/1) Installing ca-certificates (20241121-r1)
+Executing busybox-1.36.1-r7.trigger
+Executing ca-certificates-20241121-r1.trigger
+OK: 8 MiB in 16 packages
+OK

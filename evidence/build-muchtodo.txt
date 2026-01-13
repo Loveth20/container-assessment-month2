@@ -1,0 +1,155 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+time="2025-12-09T12:44:38-08:00" level=warning msg="/home/jasonmwome/container-assessment/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Image container-assessment-muchtodo Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 584B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.67kB 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/golang:1.25
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 132B done
+#5 DONE 0.0s
+
+#6 [builder 1/7] FROM docker.io/library/golang:1.25
+#6 DONE 0.0s
+
+#7 [builder 2/7] WORKDIR /src
+#7 CACHED
+
+#8 [stage-1 1/6] FROM docker.io/library/debian:bookworm-slim
+#8 CACHED
+
+#9 [internal] load build context
+#9 transferring context: 506.72kB 0.8s done
+#9 DONE 0.8s
+
+#10 [stage-1 2/6] RUN apt-get update &&     apt-get install -y --no-install-recommends ca-certificates netcat-openbsd &&     rm -rf /var/lib/apt/lists/*
+#10 ...
+
+#11 [builder 3/7] COPY much-to-do/Server/MuchToDo/go.mod ./go.mod
+#11 DONE 0.1s
+
+#12 [builder 4/7] COPY much-to-do/Server/MuchToDo/go.sum ./go.sum
+#12 DONE 0.1s
+
+#10 [stage-1 2/6] RUN apt-get update &&     apt-get install -y --no-install-recommends ca-certificates netcat-openbsd &&     rm -rf /var/lib/apt/lists/*
+#10 1.103 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#10 1.750 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#10 2.037 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [48.0 kB]
+#10 2.270 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8791 kB]
+#10 ...
+
+#13 [builder 5/7] RUN go mod download
+#13 ...
+
+#10 [stage-1 2/6] RUN apt-get update &&     apt-get install -y --no-install-recommends ca-certificates netcat-openbsd &&     rm -rf /var/lib/apt/lists/*
+#10 65.49 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#10 65.85 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [289 kB]
+#10 76.52 Fetched 9342 kB in 1min 16s (123 kB/s)
+#10 76.52 Reading package lists...
+#10 77.95 Reading package lists...
+#10 79.54 Building dependency tree...
+#10 79.76 Reading state information...
+#10 80.03 The following additional packages will be installed:
+#10 80.04   libbsd0 libssl3 openssl
+#10 80.09 The following NEW packages will be installed:
+#10 80.09   ca-certificates libbsd0 libssl3 netcat-openbsd openssl
+#10 81.72 0 upgraded, 5 newly installed, 0 to remove and 0 not upgraded.
+#10 81.72 Need to get 3777 kB of archives.
+#10 81.72 After this operation, 9238 kB of additional disk space will be used.
+#10 81.72 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.17-1~deb12u3 [2028 kB]
+#10 108.2 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.17-1~deb12u3 [1434 kB]
+#10 132.4 Get:3 http://deb.debian.org/debian bookworm/main amd64 ca-certificates all 20230311+deb12u1 [155 kB]
+#10 138.0 Get:4 http://deb.debian.org/debian bookworm/main amd64 libbsd0 amd64 0.11.7-2 [117 kB]
+#10 ...
+
+#13 [builder 5/7] RUN go mod download
+#13 DONE 139.5s
+
+#14 [builder 6/7] COPY much-to-do/Server/MuchToDo/. .
+#14 DONE 1.8s
+
+#10 [stage-1 2/6] RUN apt-get update &&     apt-get install -y --no-install-recommends ca-certificates netcat-openbsd &&     rm -rf /var/lib/apt/lists/*
+#10 140.7 Get:5 http://deb.debian.org/debian bookworm/main amd64 netcat-openbsd amd64 1.219-1 [41.5 kB]
+#10 141.5 debconf: delaying package configuration, since apt-utils is not installed
+#10 141.5 Fetched 3777 kB in 1min 1s (61.7 kB/s)
+#10 141.6 Selecting previously unselected package libssl3:amd64.
+#10 141.6 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6095 files and directories currently installed.)
+#10 141.6 Preparing to unpack .../libssl3_3.0.17-1~deb12u3_amd64.deb ...
+#10 141.6 Unpacking libssl3:amd64 (3.0.17-1~deb12u3) ...
+#10 141.9 Selecting previously unselected package openssl.
+#10 141.9 Preparing to unpack .../openssl_3.0.17-1~deb12u3_amd64.deb ...
+#10 141.9 Unpacking openssl (3.0.17-1~deb12u3) ...
+#10 142.2 Selecting previously unselected package ca-certificates.
+#10 142.2 Preparing to unpack .../ca-certificates_20230311+deb12u1_all.deb ...
+#10 142.2 Unpacking ca-certificates (20230311+deb12u1) ...
+#10 142.5 Selecting previously unselected package libbsd0:amd64.
+#10 142.5 Preparing to unpack .../libbsd0_0.11.7-2_amd64.deb ...
+#10 142.5 Unpacking libbsd0:amd64 (0.11.7-2) ...
+#10 142.6 Selecting previously unselected package netcat-openbsd.
+#10 142.6 Preparing to unpack .../netcat-openbsd_1.219-1_amd64.deb ...
+#10 142.6 Unpacking netcat-openbsd (1.219-1) ...
+#10 142.7 Setting up libssl3:amd64 (3.0.17-1~deb12u3) ...
+#10 142.7 Setting up openssl (3.0.17-1~deb12u3) ...
+#10 142.7 Setting up libbsd0:amd64 (0.11.7-2) ...
+#10 142.8 Setting up netcat-openbsd (1.219-1) ...
+#10 142.8 update-alternatives: using /bin/nc.openbsd to provide /bin/nc (nc) in auto mode
+#10 142.8 update-alternatives: warning: skip creation of /usr/share/man/man1/nc.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+#10 142.8 update-alternatives: warning: skip creation of /usr/share/man/man1/netcat.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+#10 142.8 Setting up ca-certificates (20230311+deb12u1) ...
+#10 143.0 debconf: unable to initialize frontend: Dialog
+#10 143.0 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 143.0 debconf: falling back to frontend: Readline
+#10 143.0 debconf: unable to initialize frontend: Readline
+#10 143.0 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 143.0 debconf: falling back to frontend: Teletype
+#10 144.8 Updating certificates in /etc/ssl/certs...
+#10 146.5 142 added, 0 removed; done.
+#10 146.6 Processing triggers for libc-bin (2.36-9+deb12u13) ...
+#10 146.6 Processing triggers for ca-certificates (20230311+deb12u1) ...
+#10 146.6 Updating certificates in /etc/ssl/certs...
+#10 148.3 0 added, 0 removed; done.
+#10 148.3 Running hooks in /etc/ca-certificates/update.d...
+#10 148.3 done.
+#10 DONE 148.6s
+
+#15 [builder 7/7] RUN mkdir -p /out &&     cd cmd/api &&     CGO_ENABLED=0 GOOS=linux GOARCH=amd64       go build -mod=vendor -ldflags "-s -w" -o /out/muchtodo
+#15 ...
+
+#16 [stage-1 3/6] RUN groupadd -r app && useradd -r -g app -d /home/app -m -s /bin/sh app
+#16 DONE 0.6s
+
+#15 [builder 7/7] RUN mkdir -p /out &&     cd cmd/api &&     CGO_ENABLED=0 GOOS=linux GOARCH=amd64       go build -mod=vendor -ldflags "-s -w" -o /out/muchtodo
+#15 ...
+
+#17 [stage-1 4/6] WORKDIR /home/app
+#17 DONE 0.1s
+
+#15 [builder 7/7] RUN mkdir -p /out &&     cd cmd/api &&     CGO_ENABLED=0 GOOS=linux GOARCH=amd64       go build -mod=vendor -ldflags "-s -w" -o /out/muchtodo
+#15 DONE 76.4s
+
+#18 [stage-1 5/6] COPY --from=builder /out/muchtodo /home/app/muchtodo
+#18 DONE 0.2s
+
+#19 [stage-1 6/6] RUN chown -R app:app /home/app && chmod +x /home/app/muchtodo
+#19 DONE 0.9s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 0.8s done
+#20 writing image sha256:134c9d00a427f4d626bead0bac1e3a79e3ec81b8cc5b63c83f7a1647228ae057 done
+#20 naming to docker.io/library/container-assessment-muchtodo done
+#20 DONE 0.9s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image container-assessment-muchtodo Built 
